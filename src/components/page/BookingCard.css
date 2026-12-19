@@ -1,0 +1,52 @@
+.booking-card {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.booking-card__label {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.booking-card__price {
+  font-family: var(--font-heading);
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--color-gold);
+}
+
+.booking-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+}
+
+.booking-card__btn {
+  margin: 20px 0 12px;
+}
+
+.booking-card__phone {
+  justify-content: center;
+  transition: color var(--transition);
+}
+
+.booking-card__phone:hover {
+  color: var(--color-gold);
+}
+
+@media (max-width: 960px) {
+  .booking-card {
+    position: static;
+  }
+}

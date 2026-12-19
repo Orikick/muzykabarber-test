@@ -1,0 +1,44 @@
+# Налаштування для хостингу з Apache (adm.tools / hosting Ukraine).
+# Цей файл під час збірки копіюється в dist/ — завантажуйте його разом із сайтом.
+# HTTP → HTTPS вмикайте в панелі adm.tools («Налаштування SSL» / редирект на HTTPS),
+# щоб не отримати нескінченний редирект за проксі.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# Сторінка 404 (генерується під час npm run build)
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # www.muzykabarbershop.com.ua → muzykabarbershop.com.ua (одна адреса для Google)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # /posluhy/ukladka → /posluhy/ukladka/ (сторінки лежать у папках з index.html)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+</IfModule>
+
+# Стиснення текстових файлів
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml text/xml text/plain
+</IfModule>
+
+# Кешування: файли з хешем у назві (assets/) — на рік, фото/відео/шрифти — на місяць,
+# HTML — завжди перевіряти свіжість, щоб оновлення сайту було видно одразу
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|mp4|woff2|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/assets/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+</IfModule>

@@ -1,0 +1,43 @@
+/* ==========================================================
+   Design tokens — змінюйте кольори / шрифти тут
+   ========================================================== */
+:root {
+  /* Основна палітра */
+  --color-gold: #e9b42a;
+  --color-gold-light: #f4cb5c;
+  --color-gold-dark: #b98a14;
+  --color-black: #070707;
+
+  /* Поверхні */
+  --color-bg: var(--color-black);
+  --color-surface: #101010;
+  --color-surface-2: #171717;
+  --color-border: rgba(233, 180, 42, 0.18);
+  --color-border-strong: rgba(233, 180, 42, 0.45);
+
+  /* Текст */
+  --color-text: #f3efe6;
+  --color-text-muted: #9c968a;
+  --color-on-gold: var(--color-black);
+
+  /* Типографіка */
+  --font-heading: 'Oswald Variable', 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Розміри */
+  --container-width: 1200px;
+  --container-padding: 20px;
+  --header-height: 76px; /* хедер після прокрутки (компактний) */
+  --header-height-top: 108px; /* хедер угорі сторінки */
+  --section-spacing: clamp(72px, 10vw, 128px);
+  --radius: 4px;
+
+  /* Анімації */
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 960px) {
+  :root {
+    --header-height-top: 88px;
+  }
+}

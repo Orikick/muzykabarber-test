@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs><linearGradient id="g" gradientTransform="rotate(200 .5 .5)"><stop offset="0" stop-color="#1c1a14"/><stop offset="1" stop-color="#070707"/></linearGradient>
+<pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v24" stroke="#e9b42a" stroke-opacity=".05" stroke-width="2"/></pattern></defs>
+<rect width="800" height="600" fill="url(#g)"/><rect width="800" height="600" fill="url(#p)"/>
+<g transform="translate(400 280)" opacity=".9"><g fill="none" stroke="#e9b42a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M-60-50c0 70 20 110 60 110s60-40 60-110"/><path d="M-30 0c10-12 50-12 60 0"/><path d="M-20 25c12 8 28 8 40 0"/></g></g>
+<text x="400" y="460" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" letter-spacing="6" fill="#e9b42a" fill-opacity=".55">PHOTO PLACEHOLDER</text>
+</svg>

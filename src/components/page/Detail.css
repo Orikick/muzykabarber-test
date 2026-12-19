@@ -1,0 +1,137 @@
+/* Спільні стилі сторінок послуги та стрижки */
+.detail__layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+.detail__body p {
+  margin-bottom: 18px;
+  font-size: 17px;
+  color: #cfc9bd;
+}
+
+.detail__subtitle {
+  margin-bottom: 24px;
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.detail__subtitle--spaced {
+  margin-top: 48px;
+}
+
+.detail__checklist {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 24px;
+}
+
+.detail__checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.detail__checklist svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--color-gold);
+}
+
+.detail__prices {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.detail__prices td {
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--color-border-strong);
+}
+
+.detail__prices td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--color-gold);
+}
+
+.detail__variants {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.detail__variant {
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.detail__variant h3 {
+  margin-bottom: 6px;
+  font-size: 18px;
+  color: var(--color-gold);
+}
+
+.detail__variant p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.detail__note {
+  margin-top: 32px;
+  padding: 20px 24px;
+  border-left: 3px solid var(--color-gold);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 28px;
+}
+
+.detail__price {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+.detail__duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+}
+
+.detail__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.detail__back {
+  margin-top: 48px;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .detail__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .detail__checklist,
+  .detail__variants {
+    grid-template-columns: 1fr;
+  }
+}

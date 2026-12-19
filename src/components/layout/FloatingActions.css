@@ -1,0 +1,77 @@
+.fab {
+  --fab-size: 96px;
+  --fab-offset: 36px;
+
+  position: fixed;
+  bottom: calc(var(--fab-offset) + env(safe-area-inset-bottom, 0px));
+  z-index: 90; /* нижче за хедер і мобільне меню */
+  display: grid;
+  place-items: center;
+  width: var(--fab-size);
+  height: var(--fab-size);
+  border-radius: 50%;
+  background: var(--color-black);
+  color: #fff;
+  border: 3px solid #3a3a3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.fab:hover {
+  transform: scale(1.06);
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+
+.fab--left {
+  left: calc(var(--fab-offset) + env(safe-area-inset-left, 0px));
+}
+
+.fab--right {
+  right: calc(var(--fab-offset) + env(safe-area-inset-right, 0px));
+}
+
+/* М'яка «пульсація», щоб кнопка запису привертала увагу */
+.fab--pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  opacity: 0;
+  animation: fab-pulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes fab-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .fab {
+    --fab-size: 84px;
+    --fab-offset: 24px;
+  }
+
+  .fab svg {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media print {
+  .fab {
+    display: none;
+  }
+}

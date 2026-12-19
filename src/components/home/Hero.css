@@ -1,0 +1,153 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-height-top) + 40px) 0 64px;
+  overflow: hidden;
+}
+
+/* ---------- Фон ---------- */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.hero__bg-image,
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Затемнення, щоб текст добре читався */
+.hero__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--color-bg) 0%, rgba(7, 7, 7, 0.55) 45%, rgba(7, 7, 7, 0.35) 100%);
+}
+
+/* ---------- Контент ---------- */
+.hero__inner {
+  position: relative;
+}
+
+.hero__title {
+  font-size: clamp(38px, 6vw, 84px);
+  font-weight: 700;
+  line-height: 1;
+  max-width: 1000px;
+}
+
+.hero__text {
+  max-width: 520px;
+  margin-top: 28px;
+  font-size: clamp(16px, 1.6vw, 19px);
+  color: var(--color-text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(28px, 6vw, 72px);
+  margin-top: clamp(48px, 8vw, 88px);
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border);
+  max-width: 720px;
+}
+
+.hero__stats li {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__stats strong {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.hero__stats span {
+  max-width: 180px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Десктоп: вертикальне відео на фоні праворуч ---------- */
+@media (min-width: 961px) {
+  /* Задній шар — та сама картинка/відео, розмиті на весь екран */
+  .hero__bg-image,
+  .hero__video--fill {
+    filter: blur(32px) brightness(0.55);
+    transform: scale(1.15);
+  }
+
+  /* Основне відео: широка смуга праворуч з дуже плавними краями.
+     Ширину змінюйте через --hero-video-width (відео обрізається зверху/знизу, не спотворюється). */
+  .hero__video--main {
+    --hero-video-width: min(64vw, 1150px);
+    --fade: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.08) 6%,
+      rgba(0, 0, 0, 0.25) 12%,
+      rgba(0, 0, 0, 0.5) 19%,
+      rgba(0, 0, 0, 0.75) 26%,
+      rgba(0, 0, 0, 0.92) 33%,
+      #000 40%,
+      #000 72%,
+      rgba(0, 0, 0, 0.85) 80%,
+      rgba(0, 0, 0, 0.5) 89%,
+      rgba(0, 0, 0, 0.18) 95%,
+      transparent 100%
+    );
+    --fade-vertical: linear-gradient(
+      0deg,
+      transparent 0%,
+      rgba(0, 0, 0, 0.6) 10%,
+      #000 22%,
+      #000 85%,
+      rgba(0, 0, 0, 0.6) 95%,
+      transparent 100%
+    );
+
+    left: auto;
+    right: 0;
+    width: var(--hero-video-width);
+    object-position: center 40%;
+    -webkit-mask-image: var(--fade), var(--fade-vertical);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade), var(--fade-vertical);
+    mask-composite: intersect;
+  }
+
+  /* Текст ліворуч — темніше, відео праворуч — майже без затемнення */
+  .hero__bg::after {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(7, 7, 7, 0.9) 0%,
+        rgba(7, 7, 7, 0.78) 30%,
+        rgba(7, 7, 7, 0.45) 45%,
+        rgba(7, 7, 7, 0.18) 60%,
+        rgba(7, 7, 7, 0.08) 100%
+      ),
+      linear-gradient(0deg, var(--color-bg) 0%, transparent 25%);
+  }
+}
